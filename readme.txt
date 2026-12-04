@@ -4,7 +4,7 @@ Donate link: https://tareq.co/donate/
 Tags: licensing, release, analytics, deactivation
 Requires at least: 4.0
 Tested up to: 7.1
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 Requires PHP: 5.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -125,6 +125,10 @@ Please report security bugs found in the source code of the Appsero Helper plugi
 
 
 == Changelog ==
+
+= 1.3.7 - (4th December, 2026) =
+- **Fix:** The settings page now rejects connect and disconnect requests that fail the security check or come from users without the `manage_options` capability.
+- **Fix:** Values shown on the settings page are now escaped.
 
 = 1.3.6 - (26th November, 2026) =
 - **Fix:** Restricted the "Create / View on Appsero" order action to administrators and added nonce verification.

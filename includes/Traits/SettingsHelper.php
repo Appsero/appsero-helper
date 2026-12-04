@@ -95,7 +95,7 @@ trait SettingsHelper {
     private function showSellingPluginName() {
         $selling_plugin = get_option( 'appsero_selling_plugin', '' );
 
-        echo '<span class="appsero-sp-name">' . ucfirst($selling_plugin) . '</span>';
+        echo '<span class="appsero-sp-name">' . esc_html( ucfirst( $selling_plugin ) ) . '</span>';
     }
 
 }
