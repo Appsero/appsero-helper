@@ -97,13 +97,13 @@ class SettingsPage {
 
             <?php if ( ! empty( $this->error ) ) : ?>
             <div class="notice notice-error is-dismissible" style="max-width: 852px;">
-                <p><?php echo $this->error; ?></p>
+                <p><?php echo esc_html( $this->error ); ?></p>
             </div>
             <?php endif; ?>
 
             <?php if ( ! empty( $this->success ) ) : ?>
             <div class="notice notice-success is-dismissible" style="max-width: 852px;">
-                <p><?php echo $this->success; ?></p>
+                <p><?php echo esc_html( $this->success ); ?></p>
             </div>
             <?php endif; ?>
 
@@ -111,7 +111,7 @@ class SettingsPage {
 
             <div class="appsero-widget">
                 <div class="appsero-widget-logo">
-                    <img src="<?php echo ASHP_ROOT_URL; ?>assets/images/appsero-logo.png" alt="Appsero Logo">
+                    <img src="<?php echo esc_url( ASHP_ROOT_URL . 'assets/images/appsero-logo.png' ); ?>" alt="Appsero Logo">
                 </div>
                 <p class="darker-text">
                     Create an API key on Appsero from the `<strong>API Key</strong>` page from left navigation pane or by adding a new product.<br>
@@ -122,14 +122,14 @@ class SettingsPage {
                         <svg enable-background="new 0 0 512 512" version="1.1" viewBox="0 0 512 512" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="22">
                             <path d="m463.75 48.251c-64.336-64.336-169.01-64.335-233.35 1e-3 -43.945 43.945-59.209 108.71-40.181 167.46l-185.82 185.82c-2.813 2.813-4.395 6.621-4.395 10.606v84.858c0 8.291 6.709 15 15 15h84.858c3.984 0 7.793-1.582 10.605-4.395l21.211-21.226c3.237-3.237 4.819-7.778 4.292-12.334l-2.637-22.793 31.582-2.974c7.178-0.674 12.847-6.343 13.521-13.521l2.974-31.582 22.793 2.651c4.233 0.571 8.496-0.85 11.704-3.691 3.193-2.856 5.024-6.929 5.024-11.206v-27.929h27.422c3.984 0 7.793-1.582 10.605-4.395l38.467-37.958c58.74 19.043 122.38 4.929 166.33-39.046 64.336-64.335 64.336-169.01 0-233.35zm-42.435 106.07c-17.549 17.549-46.084 17.549-63.633 0s-17.549-46.084 0-63.633 46.084-17.549 63.633 0 17.548 46.084 0 63.633z"></path>
                         </svg>
-                        <input type="text" value="<?php echo $token; ?>"
+                        <input type="text" value="<?php echo esc_attr( $token ); ?>"
                             placeholder="Paste your API key" name="token"
                             <?php echo ( 'Disconnect' == $action ) ? 'readonly="readonly"' : ''; ?>
                         />
-                        <input type="hidden" name="_action" value="<?php echo $action; ?>">
+                        <input type="hidden" name="_action" value="<?php echo esc_attr( $action ); ?>">
                     </div>
                     <?php wp_nonce_field('appsero_apikey_submit', 'appsero_apikey_submit') ?>
-                    <button type="submit" name="<?php echo ( $this->is_local() && $action == 'Connect' ? 'local_submit' : 'apikey_submit' ); ?>" class="<?php echo $button_class; ?>"><?php echo $action; ?></button>
+                    <button type="submit" name="<?php echo ( $this->is_local() && $action == 'Connect' ? 'local_submit' : 'apikey_submit' ); ?>" class="<?php echo esc_attr( $button_class ); ?>"><?php echo esc_html( $action ); ?></button>
                 </form>
 
                 <form method="post" autocomplete="off" class="appsero-settings-form">
@@ -143,7 +143,7 @@ class SettingsPage {
                                         <option value="">Choose Plugin</option>
 
                                         <?php foreach( $this->selling_plugins() as $key => $option ) : ?>
-                                        <option value="<?php echo $key; ?>" <?php selected( $selling_plugin, $key ); ?> ><?php echo $option; ?></option>
+                                        <option value="<?php echo esc_attr( $key ); ?>" <?php selected( $selling_plugin, $key ); ?> ><?php echo esc_html( $option ); ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </td>
@@ -170,7 +170,7 @@ class SettingsPage {
                                 <tr>
                                     <th scope="row"><label>FastSpring Storefront Path</label></th>
                                     <td>
-                                        <input name="fastspring_storefront_path" type="text" value="<?php echo empty($appsero['storefront_path']) ? '' : $appsero['storefront_path']; ?>" class="regular-text" placeholder="Enter the value of data-storefront">
+                                        <input name="fastspring_storefront_path" type="text" value="<?php echo empty($appsero['storefront_path']) ? '' : esc_attr( $appsero['storefront_path'] ); ?>" class="regular-text" placeholder="Enter the value of data-storefront">
                                         <p class="description">Enter the value of data-storefront, e.g. store.onfastspring.com/popup</p>
                                     </td>
                                 </tr>
@@ -184,7 +184,7 @@ class SettingsPage {
                                                 $thankyou_page = empty( $appsero['thank_you_page'] ) ? '' : $appsero['thank_you_page'];
                                                 foreach( get_pages() as $page ) :
                                             ?>
-                                            <option value="<?php echo $page->ID; ?>" <?php selected( $thankyou_page, $page->ID ); ?> ><?php echo $page->post_title; ?></option>
+                                            <option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( $thankyou_page, $page->ID ); ?> ><?php echo esc_html( $page->post_title ); ?></option>
                                             <?php endforeach; ?>
                                         </select>
                                         <p class="description">After the order has been completed, the user will be redirected to this page.</p>
@@ -221,7 +221,7 @@ class SettingsPage {
                                         $affiliate_page = empty( $affiliate['affiliate_area_page'] ) ? '' : $affiliate['affiliate_area_page'];
                                         foreach( get_pages() as $page ) :
                                             ?>
-                                            <option value="<?php echo $page->ID; ?>" <?php selected( $affiliate_page, $page->ID ); ?> ><?php echo $page->post_title; ?></option>
+                                            <option value="<?php echo esc_attr( $page->ID ); ?>" <?php selected( $affiliate_page, $page->ID ); ?> ><?php echo esc_html( $page->post_title ); ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                     <p class="description">Select the same page that is selected as Affiliate Area page of AffiliateWP plugin.</p>
@@ -230,28 +230,28 @@ class SettingsPage {
                             <tr class="appsero-fastspring-fields <?php echo $selling_plugin === 'fastspring' ? '' : 'display-none'; ?>">
                                 <th scope="row"><label>FastSpring API Username</label></th>
                                 <td>
-                                    <input name="fastspring_username" type="text" value="<?php echo empty($affiliate['fastspring_username']) ? '' : $affiliate['fastspring_username']; ?>" class="regular-text" placeholder="Enter FastSpring API username">
+                                    <input name="fastspring_username" type="text" value="<?php echo empty($affiliate['fastspring_username']) ? '' : esc_attr( $affiliate['fastspring_username'] ); ?>" class="regular-text" placeholder="Enter FastSpring API username">
                                     <p class="description">Enter FastSpring API username from your API credentials</p>
                                 </td>
                             </tr>
                             <tr class="appsero-fastspring-fields <?php echo $selling_plugin === 'fastspring' ? '' : 'display-none'; ?>">
                                 <th scope="row"><label>FastSpring API Password</label></th>
                                 <td>
-                                    <input name="fastspring_password" type="password" value="<?php echo empty($affiliate['fastspring_password']) ? '' : $affiliate['fastspring_password']; ?>" class="regular-text" placeholder="Enter FastSpring API password">
+                                    <input name="fastspring_password" type="password" value="<?php echo empty($affiliate['fastspring_password']) ? '' : esc_attr( $affiliate['fastspring_password'] ); ?>" class="regular-text" placeholder="Enter FastSpring API password">
                                     <p class="description">Enter FastSpring API password from your API credentials</p>
                                 </td>
                             </tr>
                             <tr class="appsero-paddle-fields <?php echo $selling_plugin === 'paddle' ? '' : 'display-none'; ?>">
                                 <th scope="row"><label>Paddle Vendor ID</label></th>
                                 <td>
-                                    <input name="paddle_vendor_id" type="text" value="<?php echo empty($affiliate['paddle_vendor_id']) ? '' : $affiliate['paddle_vendor_id']; ?>" class="regular-text" placeholder="Enter Paddle Vendor ID">
+                                    <input name="paddle_vendor_id" type="text" value="<?php echo empty($affiliate['paddle_vendor_id']) ? '' : esc_attr( $affiliate['paddle_vendor_id'] ); ?>" class="regular-text" placeholder="Enter Paddle Vendor ID">
                                     <p class="description">Enter Paddle Vendor ID from your API credentials</p>
                                 </td>
                             </tr>
                             <tr class="appsero-paddle-fields <?php echo $selling_plugin === 'paddle' ? '' : 'display-none'; ?>">
                                 <th scope="row"><label>Paddle Vendor Auth Code</label></th>
                                 <td>
-                                    <input name="paddle_vendor_auth_code" type="password" value="<?php echo empty($affiliate['paddle_vendor_auth_code']) ? '' : $affiliate['paddle_vendor_auth_code']; ?>" class="regular-text" placeholder="Paddle Vendor Auth Code">
+                                    <input name="paddle_vendor_auth_code" type="password" value="<?php echo empty($affiliate['paddle_vendor_auth_code']) ? '' : esc_attr( $affiliate['paddle_vendor_auth_code'] ); ?>" class="regular-text" placeholder="Paddle Vendor Auth Code">
                                     <p class="description">Enter Paddle Vendor Auth Code from your API credentials</p>
                                 </td>
                             </tr>
@@ -289,16 +289,27 @@ class SettingsPage {
      * Connect with appsero server
      */
     public function connect_with_appsero( $form ) {
-        if ( ! isset( $form['appsero_apikey_submit'] ) || ! wp_verify_nonce( $form['appsero_apikey_submit'], 'appsero_apikey_submit' ) ) {
-            $this->error = "Unauthorized connection request.";
+        $current_connection = get_option( self::$connection_key, null );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            $this->error = 'You are not allowed to perform this action.';
+            return $current_connection;
         }
 
-        if ( empty( $form['token'] ) ) {
+        if ( ! isset( $form['appsero_apikey_submit'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $form['appsero_apikey_submit'] ) ), 'appsero_apikey_submit' ) ) {
+            $this->error = 'Unauthorized connection request.';
+            return $current_connection;
+        }
+
+        $token  = isset( $form['token'] ) ? sanitize_text_field( wp_unslash( $form['token'] ) ) : '';
+        $action = isset( $form['_action'] ) ? sanitize_text_field( wp_unslash( $form['_action'] ) ) : '';
+
+        if ( empty( $token ) ) {
             $this->error = 'Token Is Required.';
-            return $form;
+            return $current_connection;
         }
 
-        if ( 'Disconnect' == $form['_action'] ) {
+        if ( 'Disconnect' == $action ) {
             $option_value = [
                 'token'  => '',
                 'status' => 'disconnected',
@@ -309,18 +320,21 @@ class SettingsPage {
         }
 
         $response = appsero_helper_remote_post( 'public/connect-helper', [
-            'token'      => $form['token'],
+            'token'      => $token,
             'url'        => esc_url( home_url() ),
             'api_prefix' => rest_get_url_prefix(),
         ] );
 
+        // Keep the submitted token in the field so the user can correct it.
+        $failed_value = [ 'token' => $token ];
+
         if ( is_wp_error( $response ) ) {
             $this->error = $response->get_error_message();
-            return $form;
+            return $failed_value;
         }
 
         $option_value = [
-            'token'  => $form['token'],
+            'token'  => $token,
             'status' => 'connected',
         ];
 
@@ -337,20 +351,25 @@ class SettingsPage {
             }
 
             $this->error = $response_array['error'];
-            return $form;
+            return $failed_value;
         }
 
         $this->error = 'Unknown Error Occurred.';
 
-        return $form;
+        return $failed_value;
     }
 
     /**
      * Save settings field
      */
     private function save_settings_fields( $post ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            $this->error = 'You are not allowed to perform this action.';
+            return;
+        }
+
         // check nonce
-        if ( ! isset( $post['appsero_settings_submit'] ) || ! wp_verify_nonce( $post['appsero_settings_submit'], 'appsero_settings_submit' ) ) {
+        if ( ! isset( $post['appsero_settings_submit'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $post['appsero_settings_submit'] ) ), 'appsero_settings_submit' ) ) {
             $this->error = "Unauthorized request.";
             return;
         }
